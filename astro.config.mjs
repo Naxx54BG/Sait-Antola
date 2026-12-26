@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://naxx54bg.github.io',
+  site: 'https://radioantola.com',
   base: '/Sait-Antola',
 });
