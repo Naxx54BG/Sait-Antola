@@ -1,8 +1,57 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Weather from '../components/Weather.astro';
+
+const bars = [3, 5, 6, 10, 14, 9, 12, 7, 5, 4, 4, 5, 4, 6, 5, 5, 4, 6, 11, 12, 8, 6, 3, 4, 3];
+const places = [
+  { name: 'Ковачевско кале', text: 'Късноантична крепост от началото на IV век, на около 6 км западно от града.' },
+  { name: 'Исторически музей', text: 'Пази миналото на града и общината. Намира се на бул. „България“ 97.' },
+  { name: 'Галерия „Кирил Майски“', text: 'Художествената галерия на Попово, филиал на Историческия музей.' },
+];
 ---
 
-<Layout title="Начало">
-  <h1>Начало</h1>
-  <p>Съдържанието предстои.</p>
+<Layout title="Радио Антола – Попово 89.5 FM">
+  <section class="hero">
+    <div>
+      <h1>Гласът на Попово</h1>
+      <p class="freq">89.5 <span>FM</span></p>
+      <p>Радио Антола звучи от сърцето на града.</p>
+    </div>
+    <Weather />
+  </section>
+
+  <div class="eq" aria-hidden="true">
+    {bars.map((h) => <span style={`height:${h * 7}px`}></span>)}
+  </div>
+
+  <section>
+    <h2>Нашият град</h2>
+    <p>Попово е град в област Търговище, разположен край река Поповски Лом. За първи път се споменава в османски данъчен регистър от 1555 г.</p>
+    <ul>
+      {places.map((p) => (
+        <li>
+          <h3>{p.name}</h3>
+          <p>{p.text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
 </Layout>
+
+<style>
+  .hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 2rem; align-items: center; }
+  h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.15; }
+  .freq { margin: 0.5rem 0; font-size: clamp(3.5rem, 12vw, 6rem); font-weight: 800; line-height: 1; color: var(--red); }
+  .freq span { font-size: 0.35em; color: #1f2937; }
+  .eq { display: flex; align-items: flex-end; gap: 4px; height: 98px; margin: 2.5rem 0; }
+  .eq span {
+    flex: 1;
+    background: linear-gradient(to top, #f7941d, var(--red));
+    -webkit-mask: repeating-linear-gradient(to top, #000 0 5px, transparent 5px 7px);
+    mask: repeating-linear-gradient(to top, #000 0 5px, transparent 5px 7px);
+  }
+  ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1.5rem; padding: 0; list-style: none; }
+  li { border-top: 1px solid #e5e7eb; }
+  h3 { margin-bottom: 0.25rem; }
+  li p { margin: 0; }
+</style>
