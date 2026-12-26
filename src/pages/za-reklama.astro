@@ -1,8 +1,37 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const rates = [
+  ['Рекламен спот до 15 секунди', '3 € на излъчване'],
+  ['Рекламен спот до 30 секунди', '5 € на излъчване'],
+  ['Платено интервю или репортаж', '40 €'],
+  ['Спонсорство на рубрика', '150 € на месец'],
+  ['Изработка на рекламен клип', '30 €'],
+];
 ---
 
-<Layout title="За реклама">
-  <h1>За реклама</h1>
-  <p>Съдържанието предстои.</p>
+<Layout title="За реклама – Радио Антола">
+  <h1 class="title">За реклама</h1>
+  <p>Рекламирайте в ефира на Радио Антола, 89.5 FM в Попово. Форматът е CHR, за слушатели от 20 до 45 години.</p>
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>Услуга</th><th>Цена</th></tr>
+      </thead>
+      <tbody>
+        {rates.map(([service, price]) => (
+          <tr><td>{service}</td><td>{price}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p><small>Посочените цени са примерни. За точна оферта се свържете с нас.</small></p>
+  <p><a class="btn" href={`${base}/kontakti`}>Заявете реклама</a></p>
 </Layout>
+
+<style>
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 0.6rem 0.5rem 0.6rem 0; border-bottom: 1px solid #e5e7eb; }
+  tbody tr:last-child td { border-bottom: 0; }
+</style>

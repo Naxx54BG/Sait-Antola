@@ -1,8 +1,38 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
+const registry = 'https://www.cem.bg/linear_reg_docs.php?id=2352&cat=2&lang=bg';
+const rows = [
+  ['Доставчик', '„УКВ ПРАКТИКА“ ЕООД'],
+  ['ЕИК', '130036149'],
+  ['Програма', 'Радио Антола'],
+  ['Честота', '89.5 MHz, гр. Попово'],
+  ['Обхват', 'Местен, наземно аналогово радиоразпръскване'],
+  ['Профил', 'Специализиран, формат CHR, за аудитория от 20 до 45 години'],
+  ['Времетраене', '24 часа'],
+  ['Лицензия', 'ЛРР-01-1-074-01-01'],
+  ['Срок на лицензията', '15 години'],
+  ['Начало на разпространение', '21.04.2015 г.'],
+];
 ---
 
-<Layout title="Публичен регистър">
-  <h1>Публичен регистър</h1>
-  <p>Съдържанието предстои.</p>
+<Layout title="Публичен регистър – Радио Антола">
+  <h1 class="title">Публичен регистър</h1>
+  <p>Радио Антола е вписано в публичния регистър на Съвета за електронни медии (СЕМ).</p>
+  <dl class="card">
+    {rows.map(([term, value]) => (
+      <>
+        <dt>{term}</dt>
+        <dd>{value}</dd>
+      </>
+    ))}
+  </dl>
+  <p><a class="btn" href={registry} target="_blank" rel="noopener noreferrer">Официален регистър на СЕМ</a></p>
+  <p><small>Отваря се в нов раздел.</small></p>
 </Layout>
+
+<style>
+  dl { display: grid; grid-template-columns: minmax(7rem, 15rem) 1fr; gap: 0.5rem 1rem; margin: 1.5rem 0; }
+  dt { font-weight: 700; }
+  dd { margin: 0; overflow-wrap: anywhere; }
+</style>
