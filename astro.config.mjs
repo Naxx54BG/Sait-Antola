@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://USERNAME.github.io',
-  base: '/REPO',
+  site: 'https://naxx54bg.github.io',
+  base: '/Sait-Antola',
 });
